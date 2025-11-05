@@ -1,0 +1,307 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    min-width: 375px;
+}
+
+.calc-container {
+    padding: 32px 24px;
+}
+
+h1 {
+    color: #133041;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.required-field {
+    color: #D73328;
+    font-size: .085;
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+.error-message,
+.radio-error-message {
+    display: none;
+}
+
+.clear-btn {
+    border: none;
+    background-color: #fff;
+    margin-top: 8px;
+    text-decoration: underline;
+}
+
+.clear-btn,
+label,
+.mortgage-label {
+    font-size: 1rem;
+    color: #4E6E7E;
+    display: block;
+    font-weight: 500;
+}
+
+label,
+.mortgage-label {
+    margin: 24px 0 12px;
+}
+
+input {
+    width: 100%;
+    border: none;
+    border-radius: 4px;
+}
+
+.input-group {
+    display: flex;
+    border: 1px solid #6B94A8;
+    border-radius: 4px;
+    height: 48px;
+}
+
+.input-symbol {
+    align-content: center;
+    background-color: #E4F4FD;
+    color: #4E6E7E;
+    height: 100%;
+    font-weight: 700;
+    font-size: 1.125rem;
+    padding: 12.5px 16px;
+    text-align: center;
+    border-radius: 3px;
+}
+
+.mortgage-type label {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #133041;
+    margin: 0;
+}
+
+.mortgage-type input[type="radio"] {
+    width: 20px;
+    height: 20px;
+}
+
+.mortgage-type {
+    border: 1px solid #6B94A8;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+    padding: 16px 12px;
+    border-radius: 4px;
+}
+
+.calculate-btn {
+    background-color: #D8DB2F;
+    border: none;
+    border-radius: 999px;
+    color: #133041;
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-top: 24px;
+    padding: 16px 46.5px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.result-container {
+    background-color: #133041;
+    text-align: center;
+    padding: 32px 24px;
+}
+
+.result-container h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 16px 0;
+}
+
+.result-container p {
+    color: #9ABED5;
+}
+
+.completed-result {
+    display: none;
+    text-align: left;
+}
+
+.payment-container {
+    background-color: rgba(0, 0, 0, .25);
+    border-radius: 8px;
+    border-top: 2px solid #D8DB2F;
+    margin-top: 24px;
+    padding: 24px 16px;
+}
+
+#monthly-repayments {
+    border-bottom: 1px solid #9abed525;
+    color: #D8DB2F;
+    font-size: 2.5rem;
+    font-weight: 700;
+    padding: 8px 0 16px 0;
+}
+
+.payment-container p:nth-of-type(3) {
+    padding: 16px 0 8px 0;
+}
+
+#total-interest {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+input,
+button,
+.mortgage-type {
+    cursor: pointer;
+}
+
+.mortgage-type:hover,
+.mortgage-type:has(input:checked) {
+    border: 1px solid #D8DB2F;
+}
+
+.calculate-btn:hover {
+    background-color: #d8db2f85;
+}
+
+.input-group:has(input:focus) {
+    border-color: #D8DB2F;
+}
+
+.input-group:has(input:focus) .input-symbol {
+    background-color: #D8DB2F;
+    color: #133041;
+}
+
+input:focus {
+    outline: none;
+}
+
+input[type="number"] {
+    color: #133041;
+    font-weight: 700;
+    font-size: 1.125rem;
+    padding-left: 16px;
+}
+
+input[type=radio] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mortgage-type label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.mortgage-type label::before {
+    display: inline-block;
+    content: "";
+    height: 20px;
+    width: 20px;
+    border: 2px solid #4E6E7E;
+    border-radius: 50%;
+}
+
+input[type=radio]:checked+label::before {
+    border-color: #D8DB2F;
+    background-color: #fff;
+}
+
+input[type=radio]:checked+label::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    width: 12px;
+    height: 12px;
+    background-color: #D8DB2F;
+    border-radius: 50%;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+@media only screen and (min-width: 768px) {
+    body {
+        background-color: #E4F4FD;
+        display: grid;
+        place-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        width: 688px;
+        background-color: #fff;
+        border-radius: 24px;
+    }
+
+    .calc-container,
+    .result-container {
+        padding: 40px;
+    }
+
+    .calc-container {
+        border-radius: 24px 24px 0 0;
+    }
+
+    .calc-container>div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .result-container {
+        border-radius: 0 0 24px 24px;
+    }
+
+    #monthly-repayments {
+        font-size: 3.5rem;
+        padding-bottom: 32px;
+    }
+}
+
+@media only screen and (min-width: 1440px) {
+    .container {
+        width: 1008px;
+        display: flex;
+    }
+
+    .calc-container,
+    .result-container {
+        flex: 1;
+    }
+
+    .result-container {
+        border-radius: 0 24px 24px 80px;
+        align-content: center;
+    }
+
+    .calculate-btn {
+        width: 80%;
+    }
+
+    .side-by-side {
+        display: flex;
+        gap: 24px;
+    }
+}

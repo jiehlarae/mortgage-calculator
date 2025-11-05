@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <title>Frontend Mentor | Mortgage repayment calculator</title>
+</head>
+
+<body>
+  <main class="container">
+    <section class="calc-container">
+      <div>
+        <h1>Mortgage Calculator</h1>
+        <button class="clear-btn" id="clear-btn">Clear All</button>
+      </div>
+      <form id="mortgage-form">
+        <label for="mortgage-amount">Mortgage Amount</label>
+        <div class="input-group">
+          <span class="input-symbol">$</span>
+          <input type="number" name="mortgage-amount" id="mortgage-amount">
+        </div>
+        <p class="error-message required-field">This field is required</p>
+        <div class="side-by-side">
+          <div>
+            <label for="mortgage-term"> Mortgage Term</label>
+            <div class="input-group">
+              <input type="number" name="mortgage-term" id="mortgage-term"> <span class="input-symbol">years</span>
+            </div>
+            <p class="error-message required-field">This field is required</p>
+          </div>
+          <div>
+            <label for="interest-rate">Interest Rate</label>
+            <div class="input-group">
+              <input type="number" name="interest-rate" id="interest-rate">
+              <span class="input-symbol">%</span>
+            </div>
+            <p class="error-message required-field">This field is required</p>
+          </div>
+        </div>
+        <p class="mortgage-label">Mortgage Type</p>
+        <div class="mortgage-type">
+          <input type="radio" name="mortgage-options" value="repayment" id="repayment">
+          <label for="repayment">Repayment</label>
+        </div>
+        <div class="mortgage-type">
+          <input type="radio" name="mortgage-options" value="interest" id="interest">
+          <label for="interest">Interest Only</label>
+        </div>
+        <p class="radio-error-message required-field">This field is required</p>
+        <button class="calculate-btn" id="calculate-btn"><span><img src="./assets/images/icon-calculator.svg"
+              alt="calculator icon"></span>Calculate Repayments</button>
+      </form>
+
+    </section>
+    <section class="result-container">
+      <!-- Empty results start -->
+      <div id="empty-result" class="empty-result">
+        <img src="/assets/images/illustration-empty.svg" alt="calculator and money icon">
+        <h2>Results shown here</h2>
+        <p>
+          Complete the form and click “calculate repayments” to see what
+          your monthly repayments would be.
+        </p>
+      </div>
+
+      <!-- Empty results end -->
+
+      <!-- Completed results start -->
+
+      <div id="completed-result" class="completed-result">
+        <h2>Your results</h2>
+        <p>
+          Your results are shown below based on the information you provided.
+          To adjust the results, edit the form and click “calculate repayments” again.
+        </p>
+        <div class="payment-container">
+          <p>Your monthly repayments</p>
+          <p id="monthly-repayments"></p>
+          <p>Total you'll repay over the term</p>
+          <p id="total-interest"></p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+
+</html>
